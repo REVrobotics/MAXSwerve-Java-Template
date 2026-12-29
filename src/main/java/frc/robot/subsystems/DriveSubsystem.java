@@ -14,7 +14,7 @@ import org.wpilib.math.kinematics.SwerveDriveKinematics;
 import org.wpilib.math.kinematics.SwerveDriveOdometry;
 import org.wpilib.math.kinematics.SwerveModulePosition;
 import org.wpilib.math.kinematics.SwerveModuleVelocity;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import frc.robot.Constants.DriveConstants;
 
 public class DriveSubsystem extends SubsystemBase {
@@ -188,6 +188,6 @@ public class DriveSubsystem extends SubsystemBase {
    * @return The turn rate of the robot, in degrees per second
    */
   public double getTurnRate() {
-    return Units.radiansToDegrees(m_gyro.getGyroRateZ()) * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
+    return UnitConversions.radiansToDegrees(m_gyro.getGyroRateZ()) * (DriveConstants.kGyroReversed ? -1.0 : 1.0);
   }
 }

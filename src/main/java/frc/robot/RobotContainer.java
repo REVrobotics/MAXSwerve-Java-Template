@@ -10,7 +10,7 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.RunCommand;
 import org.wpilib.command2.button.JoystickButton;
-import org.wpilib.driverstation.NiDsXboxController;
+import org.wpilib.driverstation.XboxController;
 import org.wpilib.math.util.MathUtil;
 
 /*
@@ -24,7 +24,7 @@ public class RobotContainer {
   private final DriveSubsystem m_robotDrive = new DriveSubsystem();
 
   // The driver's controller
-  NiDsXboxController m_driverController = new NiDsXboxController(OIConstants.kDriverControllerPort);
+  XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
 
   // The robot's main loop period in seconds, used to discretize drive commands
   private final double m_period;
@@ -59,17 +59,17 @@ public class RobotContainer {
    * created by
    * instantiating a {@link org.wpilib.driverstation.GenericHID} or one of its
    * subclasses ({@link
-   * org.wpilib.driverstation.Joystick} or {@link NiDsXboxController}), and then calling
+   * org.wpilib.driverstation.Joystick} or {@link XboxController}), and then calling
    * passing it to a
    * {@link JoystickButton}.
    */
   private void configureButtonBindings() {
-    new JoystickButton(m_driverController, NiDsXboxController.Button.RIGHT_BUMPER.value)
+    new JoystickButton(m_driverController, XboxController.Button.RIGHT_BUMPER.value)
         .whileTrue(new RunCommand(
             () -> m_robotDrive.setX(),
             m_robotDrive));
 
-    new JoystickButton(m_driverController, NiDsXboxController.Button.START.value)
+    new JoystickButton(m_driverController, XboxController.Button.MENU.value)
         .onTrue(new InstantCommand(
             () -> m_robotDrive.zeroHeading(),
             m_robotDrive));
